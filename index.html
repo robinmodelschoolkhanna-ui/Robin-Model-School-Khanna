@@ -75,7 +75,7 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 <option>9th</option>
 <option>10th</option>
 </select>
-<button class="btn" style="width:100%;">Submit Form</button>
+<button class="btn" style="width:100%;">Submit Form</button>window.open("https://wa.me/9465207636?text=" + ...
 <p id="msg" style="color:green;font-weight:700;margin-top:10px;"></p>
 </form>
 </div>
@@ -86,7 +86,7 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 <div class="card">
 <input type="password" id="adminPass" placeholder="Admin Password">
 <button class="btn" onclick="adminLogin()">Admin Login</button>
-<p style="font-size:13px;">Demo Password: Robin@123</p>
+<p style="font-size:13px;">Password</p>
 
 <div id="adminArea" style="display:none;">
 <div class="adminBox">
@@ -144,7 +144,7 @@ Near Bus Stand, GT Road, Khanna, Punjab - 141401<br>
 <option>Driver / Helper</option>
 </select>
 <textarea id="jExp" rows="3" placeholder="Your Experience - e.g. 3 Years in Primary School"></textarea>
-<button class="btn" style="width:100%;">Submit Job Application</button>
+<button class="btn" style="width:100%;">Submit Job Application</button>window.open("https://wa.me/9465207636?text=" + ...
 <p id="jobMsg" style="color:green;font-weight:700;margin-top:10px;"></p>
 </form>
 </div>
@@ -163,12 +163,12 @@ function submitJob(e){
   window.open("https://wa.me/919876543210?text=" + encodeURIComponent(text), "_blank");
 }
 </script>
-<footer>© 2026 ROBIN MODEL SCHOOL KHANNA | Learn • Grow • Succeed | <a href="#admin" style="color:#fff;">Admin Login</a></footer>
+<footer>© ROBIN MODEL HIGH SCHOOL KHANNA | Learn • Grow • Succeed | <a href="#admin" style="color:#fff;">Admin Login</a></footer>
 
 <script>
 // DEFAULT DATA
 let notices = JSON.parse(localStorage.getItem('rms_notices') || '["26 Dec 2026: Winter Holidays - School will reopen on 5 Jan 2027","20 Dec 2026: Unit Test Schedule Released","15 Dec 2026: PTM on 10 Jan at 10 AM"]');
-let fees = JSON.parse(localStorage.getItem('rms_fees') || '[{"cls":"Pre-Nursery to Nursery","adm":"5000","monthly":"1200"},{"cls":"KG to Class 5","adm":"7000","monthly":"1500"},{"cls":"Class 6 to 8","adm":"8000","monthly":"1800"},{"cls":"Class 9 to 10","adm":"10000","monthly":"2000"}]');
+let fees = JSON.parse(localStorage.getItem('rms_fees') || '[{"cls":"Pre-Nursery to Nursery","adm":"No admission fee for first 51 students","monthly":"visit office"},{"cls":"KG to Class 5","adm":"No admission fee for first 51 students","monthly":"vidit office"},{"cls":"Class 6 to 8","adm":"No admission fee for first 51 students","monthly":"visit office"},{"cls":"Class 9 to 10","adm":"No admission fee for first 51 students","monthly":"Visit office"}]');
 
 function showNotices(){
   document.getElementById('noticeList').innerHTML = notices.map(n=>`<div class="notice">${n}</div>`).join('');
