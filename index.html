@@ -70,7 +70,6 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 <div><img src="photo2.jpg" onerror="this.src='https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600'"><p style="font-weight:700;text-align:center;">Annual Function</p></div>
 <div><img src="photo3.jpg" onerror="this.src='https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=600'"><p style="font-weight:700;text-align:center;">School Activities</p></div>
 </div>
-<p style="font-size:12px;color:#777;margin-top:8px;">Note: Apni photo dikhauni hai taan GitHub te photo1.jpg naam naal upload karo - oh aape aa jayegi.</p>
 </section>
 
 <section class="section" id="reels">
@@ -145,8 +144,16 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 <div class="card">
 <input type="password" id="adminPass" placeholder="Admin Password">
 <button class="btn" onclick="adminLogin()">Admin Login</button>
-<button class="btn" style="background:#555;margin-top:8px;" onclick="resetPass()">Forgot Password? Reset to Robin@123</button>
+<button class="btn" style="background:#555;margin-top:8px;" onclick="resetPass()">Forgot Password? Reset</button>
 <p id="loginMsg" style="color:#dc2626;font-weight:700;margin-top:8px;"></p>
+
+<!-- Reset de baad nava password banaun wala box - pehla lukeya hovega -->
+<div id="resetBox" style="display:none;background:#fef3c7;padding:15px;border-radius:10px;margin-top:10px;">
+<p><b>Nava Admin Password Banao:</b></p>
+<input type="password" id="resetNewPass" placeholder="Nava Password Likho - Min 4 chars">
+<button class="btn" style="background:#059669;" onclick="saveNewPass()">Save New Password</button>
+</div>
+
 <div id="adminArea" style="display:none;">
 <div class="adminBox">
 <h3>📸 Photo / Reel Kivein Add Kariye?</h3>
@@ -170,7 +177,6 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 <h3>Change Admin Password</h3>
 <input type="password" id="newPass" placeholder="New Password">
 <button class="btn" style="background:#059669;" onclick="changePass()">Update Password</button>
-<p style="font-size:12px;margin-top:6px;color:#555;">Note: Robin@123 hamesha Master Password rahega, chahe tusi badal vi lavo.</p>
 </div>
 </div>
 </div>
@@ -184,10 +190,15 @@ let fees = JSON.parse(localStorage.getItem('rms_fees') || '[{"cls":"Pre-Nursery 
 function showNotices(){ document.getElementById('noticeList').innerHTML = notices.map(n=>`<div class="notice">${n}</div>`).join(''); }
 function showFees(){ document.getElementById('feesTable').innerHTML = `<table><tr><th>Class</th><th>Admission Fee</th><th>Monthly Fee</th></tr>` + fees.map(f=>`<tr><td>${f.cls}</td><td>${f.adm}</td><td>${f.monthly}</td></tr>`).join('') + `</table>`; }
 function adminLogin(){
-  let saved = localStorage.getItem('rms_admin_pass') || 'Robin@123';
+  let saved = localStorage.getItem('rms_admin_pass');
   let entered = document.getElementById('adminPass').value;
-  if(entered !== saved && entered !== 'Robin@123'){
-    document.getElementById('loginMsg').innerText = 'Wrong Password! Forgot? Thalle Reset button dabao.';
+  if(!saved){
+    document.getElementById('loginMsg').innerText = 'Pehli vaar hai? Thalle Reset dabaa ke nava password banao.';
+    document.getElementById('resetBox').style.display='block';
+    return;
+  }
+  if(entered !== saved){
+    document.getElementById('loginMsg').innerText = 'Wrong Password! Forgot? Reset button dabao.';
     return;
   }
   document.getElementById('loginMsg').innerText = '';
@@ -197,15 +208,23 @@ function adminLogin(){
   alert('Admin Login Success!');
 }
 function resetPass(){
-  if(!confirm('Password reset karke Robin@123 kar deye?')) return;
+  if(!confirm('Password reset karna hai? Purana password delete ho jayega.')) return;
   localStorage.removeItem('rms_admin_pass');
-  document.getElementById('adminPass').value = 'Robin@123';
-  alert('Password Reset Ho Gaya! Hun Login dabao.');
+  document.getElementById('resetBox').style.display='block';
+  document.getElementById('loginMsg').innerText = 'Purana password delete ho gaya. Hun nava password banao.';
+}
+function saveNewPass(){
+  let np = document.getElementById('resetNewPass').value;
+  if(np.length<4){ alert('Min 4 chars'); return; }
+  localStorage.setItem('rms_admin_pass', np);
+  document.getElementById('resetBox').style.display='none';
+  document.getElementById('adminPass').value = np;
+  alert('Nava Password Save Ho Gaya! Hun Login dabao.');
 }
 function saveNotice(){ let txt=document.getElementById('newNotice').value; if(!txt) return; notices=txt.split('\n').filter(x=>x.trim()!=''); localStorage.setItem('rms_notices', JSON.stringify(notices)); showNotices(); alert('Notice Saved!'); }
 function clearNotice(){ if(!confirm('Clear all notices?')) return; notices=[]; localStorage.setItem('rms_notices', JSON.stringify(notices)); showNotices(); }
 function saveFees(){ fees=fees.map((f,i)=>({cls:f.cls, adm:document.getElementById('adm_'+i).value, monthly:document.getElementById('mon_'+i).value})); localStorage.setItem('rms_fees', JSON.stringify(fees)); showFees(); alert('Fees Saved!'); }
-function changePass(){ let np=document.getElementById('newPass').value; if(np.length<4){ alert('Min 4 chars'); return; } localStorage.setItem('rms_admin_pass', np); alert('Password Updated! Robin@123 vi hamesha chalega.'); }
+function changePass(){ let np=document.getElementById('newPass').value; if(np.length<4){ alert('Min 4 chars'); return; } localStorage.setItem('rms_admin_pass', np); alert('Password Updated!'); }
 function submitForm(e){ e.preventDefault(); var name=document.getElementById('sName').value; var father=document.getElementById('fName').value; var phone=document.getElementById('phone').value; var cls=document.getElementById('sClass').value; document.getElementById('msg').innerText="Thank you "+name+"! Your form for Class "+cls+" is received. We will call you soon."; var text="New Admission: "+name+" Father: "+father+" Class: "+cls+" Phone: "+phone; window.open("https://wa.me/919465207636?text="+encodeURIComponent(text),"_blank"); }
 function submitJob(e){ e.preventDefault(); var name=document.getElementById('jName').value; var phone=document.getElementById('jPhone').value; var qual=document.getElementById('jQual').value; var post=document.getElementById('jPost').value; var exp=document.getElementById('jExp').value; document.getElementById('jobMsg').innerText="Thank you "+name+"! Your application for "+post+" is received. We will call you soon."; var text="New Job Application: "+name+" | Post: "+post+" | Qualification: "+qual+" | Exp: "+exp+" | Phone: "+phone; window.open("https://wa.me/919465207636?text="+encodeURIComponent(text),"_blank"); }
 showNotices(); showFees();
