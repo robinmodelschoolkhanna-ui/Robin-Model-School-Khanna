@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROBIN MODEL SCHOOL KHANNA</title>
+<title>ROBIN MODEL HIGH SCHOOL KHANNA</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f8fafc;color:#111}
@@ -28,8 +28,16 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 
 <header>
 <nav>
-<div class="logo">🏫 ROBIN MODEL SCHOOL KHANNA</div>
-<ul class="menu"><li><a href="#home">Home</a></li><li><a href="#notice">Notice</a></li><li><a href="#fees">Fees</a></li><li><a href="#admission">Admission</a></li><li><a href="#admin">Admin</a></li></ul>
+<div class="logo">🏫 ROBIN MODEL HIGH SCHOOL KHANNA</div>
+<ul class="menu">
+<li><a href="#home">Home</a></li>
+<li><a href="#notice">Notice</a></li>
+<li><a href="#fees">Fees</a></li>
+<li><a href="#admission">Admission</a></li>
+<li><a href="#location">Location</a></li>
+<li><a href="#job">Apply for Job</a></li>
+<li><a href="#admin">Admin</a></li>
+</ul>
 <a href="#admission" class="btn">Apply Now</a>
 </nav>
 </header>
@@ -40,7 +48,7 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 <br><a href="#admission" class="btn">Apply for Admission</a>
 <a href="#fees" class="btn" style="background:#059669;">View Fees</a>
 </section>
-<li><a href="#job">Apply for Job</a></li>
+
 <section class="section" id="notice">
 <h2>📢 Latest Notices</h2>
 <div id="noticeList"></div>
@@ -49,7 +57,7 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 <section class="section" id="fees">
 <h2>💰 Fees Info - Editable by Admin</h2>
 <div id="feesTable"></div>
-<p style="font-size:13px;color:#555;">Admin can change fees from Admin Panel below.</p>
+<p style="font-size:13px;color:#555;">For fee details, please visit school office.</p>
 </section>
 
 <section class="section" id="admission">
@@ -60,23 +68,45 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 <input id="fName" placeholder="Father Name" required>
 <input id="phone" placeholder="Phone Number" required>
 <select id="sClass">
-<option>Pre-Nursery</option>
-<option>Nursery</option>
-<option>LKG</option>
-<option>UKG</option>
-<option>1st</option>
-<option>2nd</option>
-<option>3rd</option>
-<option>4th</option>
-<option>5th</option>
-<option>6th</option>
-<option>7th</option>
-<option>8th</option>
-<option>9th</option>
-<option>10th</option>
+<option>Pre-Nursery</option><option>Nursery</option><option>LKG</option><option>UKG</option>
+<option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option>
+<option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option>
 </select>
-<button class="btn" style="width:100%;">Submit Form</button>window.open("https://wa.me/9465207636?text=" + ...
+<button class="btn" style="width:100%;">Submit Form</button>
 <p id="msg" style="color:green;font-weight:700;margin-top:10px;"></p>
+</form>
+</div>
+</section>
+
+<section class="section" id="location">
+<h2>📍 Visit Our Campus - Location</h2>
+<div class="card" style="text-align:left;">
+<p><b>ROBIN MODEL HIGH SCHOOL KHANNA</b><br>
+Near Bus Stand, GT Road, Khanna, Punjab - 141401</p>
+<br>
+<iframe src="https://maps.google.com/maps?q=Robin%20Model%20School%20Khanna%2C%20Punjab&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="220" style="border:0;border-radius:10px;"></iframe>
+<br><br>
+<a href="https://www.google.com/maps/search/?api=1&query=Robin+Model+School+Khanna" target="_blank" class="btn">🗺️ Open in Google Maps</a>
+<a href="https://www.google.com/maps/dir/?api=1&destination=Robin+Model+School+Khanna" target="_blank" class="btn" style="background:#059669;">🚗 Get Directions</a>
+</div>
+</section>
+
+<section class="section" id="job">
+<h2>👨‍🏫 Apply for Job - Join Our Team</h2>
+<div class="card" style="max-width:600px;margin:auto;text-align:left;">
+<p>We are hiring Teachers & Staff for Pre-Nursery to 10th. Fill this form to apply.</p>
+<form onsubmit="submitJob(event)">
+<input id="jName" placeholder="Your Full Name" required>
+<input id="jPhone" placeholder="Phone Number" required>
+<input id="jQual" placeholder="Qualification - e.g. B.Ed, M.A." required>
+<select id="jPost">
+<option>Primary Teacher</option><option>English Teacher</option><option>Maths Teacher</option>
+<option>Science Teacher</option><option>Punjabi Teacher</option><option>Hindi Teacher</option>
+<option>Computer Teacher</option><option>PT Teacher / Sports</option><option>Office Staff</option><option>Driver / Helper</option>
+</select>
+<textarea id="jExp" rows="3" placeholder="Your Experience"></textarea>
+<button class="btn" style="width:100%;">Submit Job Application</button>
+<p id="jobMsg" style="color:green;font-weight:700;margin-top:10px;"></p>
 </form>
 </div>
 </section>
@@ -86,8 +116,6 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 <div class="card">
 <input type="password" id="adminPass" placeholder="Admin Password">
 <button class="btn" onclick="adminLogin()">Admin Login</button>
-<p style="font-size:13px;">Password</p>
-
 <div id="adminArea" style="display:none;">
 <div class="adminBox">
 <h3>Edit Notice</h3>
@@ -95,13 +123,11 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 <button class="btn" onclick="saveNotice()">Save Notice</button>
 <button class="btn" style="background:#dc2626;" onclick="clearNotice()">Clear All Notices</button>
 </div>
-
 <div class="adminBox">
 <h3>Edit Fees - Each Class Separate</h3>
 <div id="feeInputs"></div>
 <button class="btn" onclick="saveFees()">Save Fees</button>
 </div>
-
 <div class="adminBox">
 <h3>Change Admin Password</h3>
 <input type="password" id="newPass" placeholder="New Password">
@@ -110,98 +136,15 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 </div>
 </div>
 </section>
-<section class="section" id="location">
-<h2>📍 Visit Our Campus - Location</h2>
-<div class="card" style="text-align:left;">
-<p><b>ROBIN MODEL HIGH SCHOOL KHANNA</b><br>
-Near Bus Stand, GT Road, Khanna, Punjab - 141401<br>
-<script>
-function submitForm(e){
-  e.preventDefault();
-  document.getElementById('msg').innerText = "Thank you! Form Received.";
-  window.open
-  <script>
-function submitForm(e){
-  e.preventDefault();
-  document.getElementById('msg').innerText = "Thank you! Form Received.";
-  window.open("https://wa.me/919465207636?text=" + encodeURIComponent("New Admission"), "_blank");
-}
-</script>
 
-</script>
-<br>
-<iframe src="https://maps.google.com/maps?q=Robin%20Model%20School%20Khanna%2C%20Punjab&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="220" style="border:0;border-radius:10px;"></iframe>
-<br><br>
-<a href="https://www.google.com/maps/search/?api=1&query=Robin+Model+School+Khanna" target="_blank" class="btn">🗺️ Open in Google Maps</a>
-<a href="https://www.google.com/maps/dir/?api=1&destination=Robin+Model+School+Khanna" target="_blank" class="btn" style="background:#059669;">🚗 Get Directions</a>
-</div>
-</section>
-  <section class="section" id="job">
-<h2>👨‍🏫 Apply for Job - Join Our Team</h2>
-<div class="card" style="max-width:600px;margin:auto;text-align:left;">
-<p>We are hiring Teachers & Staff for Pre-Nursery to 10th. Fill this form to apply.</p>
-<form onsubmit="submitJob(event)">
-<input id="jName" placeholder="Your Full Name" required>
-<input id="jPhone" placeholder="Phone Number" required>
-<input id="jQual" placeholder="Qualification - e.g. B.Ed, M.A." required>
-<select id="jPost">
-<option>Primary Teacher</option>
-<option>English Teacher</option>
-<option>Maths Teacher</option>
-<option>Science Teacher</option>
-<option>Punjabi Teacher</option>
-<option>Hindi Teacher</option>
-<option>Computer Teacher</option>
-<option>PT Teacher / Sports</option>
-<option>Office Staff</option>
-<option>Driver / Helper</option>
-</select>
-<textarea id="jExp" rows="3" placeholder="Your Experience - e.g. 3 Years in Primary School"></textarea>
-<button class="btn" style="width:100%;">Submit Job Application</button>
-  <script>
-function submitForm(e){
-  e.preventDefault();
-  document.getElementById('msg').innerText = "Thank you! Form Received.";
-  window.open("https://wa.me/919465207636?text=" + encodeURIComponent("New Admission"), "_blank");
-}
-</script>
-<p id="jobMsg" style="color:green;font-weight:700;margin-top:10px;"></p>
-</form>
-</div>
-</section>
-
-<script>
-function submitJob(e){
-  e.preventDefault();
-  var name = document.getElementById('jName').value;
-  var phone = document.getElementById('jPhone').value;
-  var qual = document.getElementById('jQual').value;
-  var post = document.getElementById('jPost').value;
-  var exp = document.getElementById('jExp').value;
-  document.getElementById('jobMsg').innerText = "Thank you " + name + "! Your application for " + post + " is received. We will call you soon.";
-  var text = "New Job Application: " + name + " | Post: " + post + " | Qualification: " + qual + " | Exp: " + exp + " | Phone: " + phone;
-  window.open
-  <script>
-function submitForm(e){
-  e.preventDefault();
-  document.getElementById('msg').innerText = "Thank you! Form Received.";
-  window.open("https://wa.me/919465207636?text=" + encodeURIComponent("New Admission"), "_blank");
-}
-</script>
-</script>
 <footer>© ROBIN MODEL HIGH SCHOOL KHANNA | Learn • Grow • Succeed | <a href="#admin" style="color:#fff;">Admin Login</a></footer>
 
 <script>
-// DEFAULT DATA
 let notices = JSON.parse(localStorage.getItem('rms_notices') || '["26 Dec 2026: Winter Holidays - School will reopen on 5 Jan 2027","20 Dec 2026: Unit Test Schedule Released","15 Dec 2026: PTM on 10 Jan at 10 AM"]');
-let fees = JSON.parse(localStorage.getItem('rms_fees') || '[{"cls":"Pre-Nursery to Nursery","adm":"No admission fee for first 51 students","monthly":"visit office"},{"cls":"KG to Class 5","adm":"No admission fee for first 51 students","monthly":"vidit office"},{"cls":"Class 6 to 8","adm":"No admission fee for first 51 students","monthly":"visit office"},{"cls":"Class 9 to 10","adm":"No admission fee for first 51 students","monthly":"Visit office"}]');
+let fees = JSON.parse(localStorage.getItem('rms_fees') || '[{"cls":"Pre-Nursery to Nursery","adm":"No admission fee for first 51 students","monthly":"Visit office"},{"cls":"KG to Class 5","adm":"No admission fee for first 51 students","monthly":"Visit office"},{"cls":"Class 6 to 8","adm":"No admission fee for first 51 students","monthly":"Visit office"},{"cls":"Class 9 to 10","adm":"No admission fee for first 51 students","monthly":"Visit office"}]');
 
-function showNotices(){
-  document.getElementById('noticeList').innerHTML = notices.map(n=>`<div class="notice">${n}</div>`).join('');
-}
-function showFees(){
-  document.getElementById('feesTable').innerHTML = `<table><tr><th>Class</th><th>Admission Fee</th><th>Monthly Fee</th></tr>` + fees.map(f=>`<tr><td>${f.cls}</td><td>₹${f.adm}</td><td>₹${f.monthly}</td></tr>`).join('') + `</table>`;
-}
+function showNotices(){ document.getElementById('noticeList').innerHTML = notices.map(n=>`<div class="notice">${n}</div>`).join(''); }
+function showFees(){ document.getElementById('feesTable').innerHTML = `<table><tr><th>Class</th><th>Admission Fee</th><th>Monthly Fee</th></tr>` + fees.map(f=>`<tr><td>${f.cls}</td><td>${f.adm}</td><td>${f.monthly}</td></tr>`).join('') + `</table>`; }
 function adminLogin(){
   let saved = localStorage.getItem('rms_admin_pass') || 'Robin@123';
   if(document.getElementById('adminPass').value !== saved){ alert('Wrong Password!'); return; }
@@ -224,7 +167,7 @@ function clearNotice(){
 function saveFees(){
   fees = fees.map((f,i)=>({cls:f.cls, adm:document.getElementById('adm_'+i).value, monthly:document.getElementById('mon_'+i).value}));
   localStorage.setItem('rms_fees', JSON.stringify(fees));
-  showFees(); alert('Fees Saved! Each Class Separate!');
+  showFees(); alert('Fees Saved!');
 }
 function changePass(){
   let np = document.getElementById('newPass').value;
@@ -233,7 +176,24 @@ function changePass(){
 }
 function submitForm(e){
   e.preventDefault();
-  document.getElementById('msg').innerText = "Thank you! Form Received. We will call you soon.";
+  var name = document.getElementById('sName').value;
+  var father = document.getElementById('fName').value;
+  var phone = document.getElementById('phone').value;
+  var cls = document.getElementById('sClass').value;
+  document.getElementById('msg').innerText = "Thank you " + name + "! Your form for Class " + cls + " is received. We will call you soon.";
+  var text = "New Admission: " + name + " Father: " + father + " Class: " + cls + " Phone: " + phone;
+  window.open("https://wa.me/919465207636?text=" + encodeURIComponent(text), "_blank");
+}
+function submitJob(e){
+  e.preventDefault();
+  var name = document.getElementById('jName').value;
+  var phone = document.getElementById('jPhone').value;
+  var qual = document.getElementById('jQual').value;
+  var post = document.getElementById('jPost').value;
+  var exp = document.getElementById('jExp').value;
+  document.getElementById('jobMsg').innerText = "Thank you " + name + "! Your application for " + post + " is received. We will call you soon.";
+  var text = "New Job Application: " + name + " | Post: " + post + " | Qualification: " + qual + " | Exp: " + exp + " | Phone: " + phone;
+  window.open("https://wa.me/919465207636?text=" + encodeURIComponent(text), "_blank");
 }
 showNotices(); showFees();
 </script>
