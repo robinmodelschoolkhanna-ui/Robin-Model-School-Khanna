@@ -8,12 +8,13 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
 body{background:#f8fafc;color:#111;}
 header{background:#1e3a8a;color:#fff;padding:12px 20px;position:sticky;top:0;z-index:1000;}
-.topbar{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;}
-nav{display:flex;justify-content:space-between;align-items:center;}
+.topbar{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;flex-wrap:wrap;gap:5px;}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;}
-.menu{display:flex;gap:18px;list-style:none;}
+.menu{display:flex;gap:18px;list-style:none;flex-wrap:wrap;}
 .menu a{color:#fff;text-decoration:none;font-weight:600;}
-.btn{background:#f97316;color:#fff;padding:10px 18px;border-radius:8px;border:0;font-weight:700;cursor:pointer;}
+.btn{background:#f97316;color:#fff;padding:10px 18px;border-radius:8px;border:0;font-weight:700;cursor:pointer;display:inline-block;text-decoration:none;}
+.btn-white{background:#fff;color:#1e3a8a;}
 .hero{background:linear-gradient(90deg,#1e3a8a 60%,#f97316);color:#fff;padding:60px 20px;display:flex;gap:30px;align-items:center;}
 .hero h1{font-size:42px;line-height:1.2;}
 .hero h1 span{color:#fbbf24;}
@@ -28,16 +29,17 @@ nav{display:flex;justify-content:space-between;align-items:center;}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;}
 th,td{padding:12px;border:1px solid #ddd;text-align:left;}
 th{background:#1e3a8a;color:#fff;}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;}
 footer{background:#0f172a;color:#fff;padding:30px 20px;text-align:center;margin-top:40px;}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr);} .gallery{grid-template-columns:repeat(2,1fr);} .hero{flex-direction:column;}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr);} .gallery{grid-template-columns:repeat(2,1fr);} .hero{flex-direction:column;} .hero h1{font-size:32px;} .fees{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="topbar">
-    <div>📞 +91 161 222 1234 | ✉️ info@robinmodelschool.edu.in | 📍 Khanna, Punjab - 141401</div>
-    <div>Parent Login | Student Login | Career</div>
+    <div>📞 +91 98765 43210 | ✉️ robinmodelschoolkhanna@gmail.com | 📍 Khanna, Punjab - 141401</div>
+    <div><a href="#admission" style="color:#fff;">Admission Form</a> | <a href="#contact" style="color:#fff;">Contact</a></div>
   </div>
   <nav>
     <div class="logo">🏫 ROBIN MODEL SCHOOL KHANNA</div>
@@ -50,27 +52,26 @@ footer{background:#0f172a;color:#fff;padding:30px 20px;text-align:center;margin-
       <li><a href="#notice">Notice</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="btn">Apply for Admission</button>
+    <a href="#admission" class="btn">Apply for Admission</a>
   </nav>
 </header>
 
 <section class="hero" id="home">
   <div>
     <h1>Admissions Open <br><span>Pre-Nursery to 10th</span><br>Learn • Grow • Succeed</h1>
-    <p>Nurturing young minds with strong values and modern learning at Khanna.</p>
-    <br>
-    <button class="btn">Apply for Admission</button>
-    <button class="btn" style="background:#fff;color:#1e3a8a;">Explore Campus</button>
+    <p style="margin:15px 0;">Nurturing young minds with strong values and modern learning at Khanna.</p>
+    <a href="#admission" class="btn">Apply for Admission</a>
+    <a href="#gallery" class="btn btn-white">Explore Campus</a>
   </div>
-  <img src="https://via.placeholder.com/500x300" style="border-radius:12px;">
+  <img src="https://picsum.photos/500/300?school" style="border-radius:12px;width:100%;max-width:500px;">
 </section>
 
 <section class="section">
   <div class="grid">
-    <div class="card"><h3>Admissions</h3><p>Pre-Nursery to Class 10</p></div>
-    <div class="card"><h3>Academics</h3><p>Concept-based Learning</p></div>
-    <div class="card"><h3>Notice Board</h3><p>Latest Updates</p></div>
-    <div class="card"><h3>Transport</h3><p>Safe & GPS Enabled</p></div>
+    <a href="#admission" style="text-decoration:none;color:#111;"><div class="card"><h3>📝 Admissions</h3><p>Pre-Nursery to Class 10 - Click to Apply</p></div></a>
+    <a href="#about" style="text-decoration:none;color:#111;"><div class="card"><h3>📚 Academics</h3><p>Concept-based Learning</p></div></a>
+    <a href="#notice" style="text-decoration:none;color:#111;"><div class="card"><h3>📢 Notice Board</h3><p>Latest Updates - Click to View</p></div></a>
+    <a href="#contact" style="text-decoration:none;color:#111;"><div class="card"><h3>🚌 Transport</h3><p>Safe & Secure - Contact Us</p></div></a>
   </div>
 </section>
 
@@ -86,17 +87,41 @@ footer{background:#0f172a;color:#fff;padding:30px 20px;text-align:center;margin-
 
 <section class="section" id="notice">
   <h2>Latest Notices</h2>
-  <div class="notice"><b>12 Dec:</b> Winter Timings - Classes start at 9:00 AM</div>
-  <div class="notice"><b>08 Dec:</b> Unit Test Schedule Released for Class 6 to 10</div>
-  <div class="notice"><b>02 Dec:</b> Christmas & New Year Celebration on 22 Dec</div>
+  <div class="notice"><b>26 Dec 2026:</b> Winter Holidays - School will reopen on 5 Jan 2027</div>
+  <div class="notice"><b>20 Dec 2026:</b> Unit Test Schedule Released for Class 6 to 10</div>
+  <div class="notice"><b>15 Dec 2026:</b> PTM on 10 Jan at 10 AM - All Parents Must Attend</div>
 </section>
 
 <section class="section" id="gallery">
   <h2>Our Gallery</h2>
   <div class="gallery">
-    <img src="https://via.placeholder.com/200"><img src="https://via.placeholder.com/200">
-    <img src="https://via.placeholder.com/200"><img src="https://via.placeholder.com/200">
-    <img src="https://via.placeholder.com/200">
+    <img src="https://picsum.photos/400/300?1"><img src="https://picsum.photos/400/300?2">
+    <img src="https://picsum.photos/400/300?3"><img src="https://picsum.photos/400/300?4">
+    <img src="https://picsum.photos/400/300?5">
+  </div>
+  <p style="margin-top:10px;color:#555;">To add your school photos: Upload photos to GitHub and replace these links with photo1.jpg, photo2.jpg etc.</p>
+</section>
+
+<section class="section" id="admission">
+  <h2>Admission Form - Apply Online</h2>
+  <div class="card" style="text-align:left;max-width:600px;margin:20px auto;">
+    <form onsubmit="submitForm(event)">
+      <label>Student Name</label>
+      <input type="text" id="sName" placeholder="Enter Student Name" required>
+      <label>Father Name</label>
+      <input type="text" id="fName" placeholder="Enter Father Name" required>
+      <label>Phone Number</label>
+      <input type="tel" id="phone" placeholder="Enter Phone Number" required>
+      <label>Class for Admission</label>
+      <select id="sClass">
+        <option>Pre-Nursery</option><option>Nursery</option><option>LKG</option><option>UKG</option>
+        <option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option>
+        <option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option>
+      </select>
+      <button type="submit" class="btn" style="width:100%;">Submit Admission Form</button>
+      <p id="msg" style="margin-top:10px;color:green;font-weight:700;"></p>
+    </form>
+    <p style="font-size:13px;color:#555;margin-top:10px;">After submit, WhatsApp us on +91 98765 43210 with Student Name to confirm.</p>
   </div>
 </section>
 
@@ -111,17 +136,34 @@ footer{background:#0f172a;color:#fff;padding:30px 20px;text-align:center;margin-
       <tr><td>Class 9 to 10</td><td>₹10,000</td><td>₹2,000</td></tr>
     </table>
   </div>
-  <div>
+  <div id="contact">
     <h2>Visit Our Campus</h2>
-    <p><b>ROBIN MODEL SCHOOL KHANNA</b><br>Near Bus Stand, GT Road, Khanna, Punjab - 141401</p>
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18" width="100%" height="200" style="border:0;border-radius:10px;"></iframe>
+    <p><b>ROBIN MODEL SCHOOL KHANNA</b><br>Near Bus Stand, GT Road, Khanna, Punjab - 141401<br>📞 +91 98765 43210</p>
+    <br>
+    <iframe src="https://maps.google.com/maps?q=Robin%20Model%20School%20Khanna%2C%20Punjab&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="220" style="border:0;border-radius:10px;"></iframe>
+    <br><br>
+    <a href="https://www.google.com/maps/search/?api=1&query=Robin+Model+School+Khanna" target="_blank" class="btn">Open in Google Maps</a>
+    <a href="https://www.google.com/maps/dir/?api=1&destination=Robin+Model+School+Khanna" target="_blank" class="btn" style="background:#059669;">Get Directions</a>
   </div>
 </section>
 
-<footer id="contact">
+<footer>
   <p>© 2026 ROBIN MODEL SCHOOL KHANNA. All Rights Reserved.</p>
   <p>Learn • Grow • Succeed</p>
 </footer>
+
+<script>
+function submitForm(e){
+  e.preventDefault();
+  var name = document.getElementById('sName').value;
+  var cls = document.getElementById('sClass').value;
+  document.getElementById('msg').innerText = "Thank you " + name + "! Your form for Class " + cls + " is received. We will call you soon.";
+  var phone = document.getElementById('phone').value;
+  var father = document.getElementById('fName').value;
+  var text = "New Admission: " + name + " Father: " + father + " Class: " + cls + " Phone: " + phone;
+  window.open("https://wa.me/919876543210?text=" + encodeURIComponent(text), "_blank");
+}
+</script>
 
 </body>
 </html>
