@@ -40,7 +40,7 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 <br><a href="#admission" class="btn">Apply for Admission</a>
 <a href="#fees" class="btn" style="background:#059669;">View Fees</a>
 </section>
-
+<li><a href="#job">Apply for Job</a></li>
 <section class="section" id="notice">
 <h2>📢 Latest Notices</h2>
 <div id="noticeList"></div>
@@ -123,6 +123,46 @@ Near Bus Stand, GT Road, Khanna, Punjab - 141401<br>
 <a href="https://www.google.com/maps/dir/?api=1&destination=Robin+Model+School+Khanna" target="_blank" class="btn" style="background:#059669;">🚗 Get Directions</a>
 </div>
 </section>
+  <section class="section" id="job">
+<h2>👨‍🏫 Apply for Job - Join Our Team</h2>
+<div class="card" style="max-width:600px;margin:auto;text-align:left;">
+<p>We are hiring Teachers & Staff for Pre-Nursery to 10th. Fill this form to apply.</p>
+<form onsubmit="submitJob(event)">
+<input id="jName" placeholder="Your Full Name" required>
+<input id="jPhone" placeholder="Phone Number" required>
+<input id="jQual" placeholder="Qualification - e.g. B.Ed, M.A." required>
+<select id="jPost">
+<option>Primary Teacher</option>
+<option>English Teacher</option>
+<option>Maths Teacher</option>
+<option>Science Teacher</option>
+<option>Punjabi Teacher</option>
+<option>Hindi Teacher</option>
+<option>Computer Teacher</option>
+<option>PT Teacher / Sports</option>
+<option>Office Staff</option>
+<option>Driver / Helper</option>
+</select>
+<textarea id="jExp" rows="3" placeholder="Your Experience - e.g. 3 Years in Primary School"></textarea>
+<button class="btn" style="width:100%;">Submit Job Application</button>
+<p id="jobMsg" style="color:green;font-weight:700;margin-top:10px;"></p>
+</form>
+</div>
+</section>
+
+<script>
+function submitJob(e){
+  e.preventDefault();
+  var name = document.getElementById('jName').value;
+  var phone = document.getElementById('jPhone').value;
+  var qual = document.getElementById('jQual').value;
+  var post = document.getElementById('jPost').value;
+  var exp = document.getElementById('jExp').value;
+  document.getElementById('jobMsg').innerText = "Thank you " + name + "! Your application for " + post + " is received. We will call you soon.";
+  var text = "New Job Application: " + name + " | Post: " + post + " | Qualification: " + qual + " | Exp: " + exp + " | Phone: " + phone;
+  window.open("https://wa.me/919876543210?text=" + encodeURIComponent(text), "_blank");
+}
+</script>
 <footer>© 2026 ROBIN MODEL SCHOOL KHANNA | Learn • Grow • Succeed | <a href="#admin" style="color:#fff;">Admin Login</a></footer>
 
 <script>
