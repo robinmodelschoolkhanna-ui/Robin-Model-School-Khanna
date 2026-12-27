@@ -35,7 +35,7 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 <nav>
 <div class="logo">🏫 ROBIN MODEL HIGH SCHOOL KHANNA</div>
 <ul class="menu">
-<li><a href="#home">Home</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#reels">Reels</a></li><li><a href="#notice">Notice</a></li><li><a href="#fees">Fees</a></li><li><a href="#admission">Admission</a></li><li><a href="#location">Location</a></li><li><a href="#job">Apply for Job</a></li><li><a href="#admin">Admin</a></li>
+<li><a href="#home">Home</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#reels">Reels</a></li><li><a href="#notice">Notice</a></li><li><a href="#fees">Fees</a></li><li><a href="#admission">Admission</a></li><li><a href="#location">Location</a></li><li><a href="#job">Apply for Job</a></li>
 </ul>
 <a href="#admission" class="btn">Apply Now</a>
 </nav>
@@ -78,7 +78,7 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 <select id="sClass"><option>Pre-Nursery</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option></select>
 <button class="btn" style="width:100%;">Submit Form</button>
 <p id="msg" style="color:green;font-weight:700;margin-top:10px;"></p>
-<p style="font-size:12px;color:#555;">Form sirf Admin dekh sakega. Tuhada number kise nu nahi dikhega.</p>
+<p style="font-size:12px;color:#555;">Form sirf School nu jayega. Tuhada number kise nu nahi dikhega.</p>
 </form>
 </div>
 </section>
@@ -106,28 +106,26 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 <textarea id="jExp" rows="3" placeholder="Your Experience"></textarea>
 <button class="btn" style="width:100%;">Submit Job Application</button>
 <p id="jobMsg" style="color:green;font-weight:700;margin-top:10px;"></p>
-<p style="font-size:12px;color:#555;">Application sirf Admin dekh sakega.</p>
+<p style="font-size:12px;color:#555;">Application sirf School nu jayegi.</p>
 </form>
 </div>
 </section>
 
-<section class="section" id="admin">
+<!-- ADMIN IS PRIVATE - Menu ch nahi dikhega -->
+<section class="section" id="admin" style="display:none;">
 <h2>🔐 Admin Panel - Admin Only</h2>
 <div class="card">
 <input type="password" id="adminPass" placeholder="Admin Password">
 <button class="btn" onclick="adminLogin()">Admin Login</button>
 <p id="loginMsg" style="color:#dc2626;font-weight:700;margin-top:8px;"></p>
-
 <div id="resetBox" style="display:none;background:#fef3c7;padding:15px;border-radius:10px;margin-top:10px;">
 <p><b>Nava Admin Password Banao:</b></p>
 <input type="password" id="resetNewPass" placeholder="Nava Password Likho - Min 4 chars">
 <button class="btn" style="background:#059669;" onclick="saveNewPass()">Save New Password</button>
 </div>
-
 <div id="adminArea" style="display:none;">
 <div class="adminBox">
 <h3>📋 Admission Applications - ADMIN ONLY</h3>
-<p style="font-size:13px;">Eh list sirf Admin Login to baad dikhdi hai.</p>
 <div id="admList"></div>
 <button class="btn" style="background:#dc2626;margin-top:10px;" onclick="clearAdmissions()">Clear All Admissions</button>
 </div>
@@ -143,13 +141,19 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 </div>
 </section>
 
-<footer>© ROBIN MODEL HIGH SCHOOL KHANNA | Lalheri Road, Ram Nagar, Khanna | Best School in Khanna | Best Educational Institute in Khanna | Top 10 Best School in Khanna Ludhiana | Learn • Grow • Succeed | <a href="#admin" style="color:#fff;">Admin Login</a></footer>
+<footer>© ROBIN MODEL HIGH SCHOOL KHANNA | Lalheri Road, Ram Nagar, Khanna | Best School in Khanna | Best Educational Institute in Khanna | Top 10 Best School in Khanna Ludhiana | Learn • Grow • Succeed</footer>
 
 <script>
+const ADMIN_EMAIL = "robinmodelschoolkhanna@gmail.com";
 let notices = JSON.parse(localStorage.getItem('rms_notices') || '["26 Dec 2026: Winter Holidays - School will reopen on 5 Jan 2027","20 Dec 2026: Unit Test Schedule Released","15 Dec 2026: PTM on 10 Jan at 10 AM"]');
 let fees = JSON.parse(localStorage.getItem('rms_fees') || '[{"cls":"Pre-Nursery to Nursery","adm":"No admission fee for first 51 students","monthly":"Visit office"},{"cls":"KG to Class 5","adm":"No admission fee for first 51 students","monthly":"Visit office"},{"cls":"Class 6 to 8","adm":"No admission fee for first 51 students","monthly":"Visit office"},{"cls":"Class 9 to 10","adm":"No admission fee for first 51 students","monthly":"Visit office"}]');
 let admissions = JSON.parse(localStorage.getItem('rms_admissions') || '[]');
 let jobs = JSON.parse(localStorage.getItem('rms_jobs') || '[]');
+function checkAdminAccess(){ if(window.location.hash === '#admin'){ document.getElementById('admin').style.display='block'; document.getElementById('admin').scrollIntoView(); } }
+window.addEventListener('hashchange', checkAdminAccess); checkAdminAccess();
+function sendToGmail(subject, data){
+  fetch("https://formsubmit.co/ajax/" + ADMIN_EMAIL, { method:"POST", headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({ _subject: subject, _template:"table", ...data }) }).catch(()=>{});
+}
 function showNotices(){ document.getElementById('noticeList').innerHTML = notices.map(n=>`<div class="notice">${n}</div>`).join(''); }
 function showFees(){ document.getElementById('feesTable').innerHTML = `<table><tr><th>Class</th><th>Admission Fee</th><th>Monthly Fee</th></tr>` + fees.map(f=>`<tr><td>${f.cls}</td><td>${f.adm}</td><td>${f.monthly}</td></tr>`).join('') + `</table>`; }
 function showRecords(){
@@ -165,8 +169,7 @@ function adminLogin(){
   document.getElementById('adminArea').style.display='block';
   document.getElementById('newNotice').value = notices.join('\n');
   document.getElementById('feeInputs').innerHTML = fees.map((f,i)=>`<b>${f.cls}</b><br>Admission: <input id="adm_${i}" value="${f.adm}"> Monthly: <input id="mon_${i}" value="${f.monthly}">`).join('');
-  showRecords();
-  alert('Admin Login Success!');
+  showRecords(); alert('Admin Login Success!');
 }
 function saveNewPass(){ let np = document.getElementById('resetNewPass').value; if(np.length<4){ alert('Min 4 chars'); return; } localStorage.setItem('rms_admin_pass', np); document.getElementById('resetBox').style.display='none'; document.getElementById('adminPass').value = np; alert('Nava Password Save Ho Gaya! Hun Login dabao.'); }
 function saveNotice(){ let txt=document.getElementById('newNotice').value; if(!txt) return; notices=txt.split('\n').filter(x=>x.trim()!=''); localStorage.setItem('rms_notices', JSON.stringify(notices)); showNotices(); alert('Notice Saved!'); }
@@ -175,8 +178,8 @@ function saveFees(){ fees=fees.map((f,i)=>({cls:f.cls, adm:document.getElementBy
 function changePass(){ let np=document.getElementById('newPass').value; if(np.length<4){ alert('Min 4 chars'); return; } localStorage.setItem('rms_admin_pass', np); alert('Password Updated!'); }
 function clearAdmissions(){ if(!confirm('Clear all admissions?')) return; admissions=[]; localStorage.setItem('rms_admissions', JSON.stringify(admissions)); showRecords(); }
 function clearJobs(){ if(!confirm('Clear all jobs?')) return; jobs=[]; localStorage.setItem('rms_jobs', JSON.stringify(jobs)); showRecords(); }
-function submitForm(e){ e.preventDefault(); let d={name:document.getElementById('sName').value, father:document.getElementById('fName').value, phone:document.getElementById('phone').value, cls:document.getElementById('sClass').value, date:new Date().toLocaleString()}; admissions.push(d); localStorage.setItem('rms_admissions', JSON.stringify(admissions)); document.getElementById('msg').innerText="Thank you "+d.name+"! Your form for Class "+d.cls+" is received. School will contact you soon."; e.target.reset(); }
-function submitJob(e){ e.preventDefault(); let d={name:document.getElementById('jName').value, phone:document.getElementById('jPhone').value, qual:document.getElementById('jQual').value, post:document.getElementById('jPost').value, exp:document.getElementById('jExp').value, date:new Date().toLocaleString()}; jobs.push(d); localStorage.setItem('rms_jobs', JSON.stringify(jobs)); document.getElementById('jobMsg').innerText="Thank you "+d.name+"! Your application for "+d.post+" is received. School will contact you soon."; e.target.reset(); }
+function submitForm(e){ e.preventDefault(); let d={name:document.getElementById('sName').value, father:document.getElementById('fName').value, phone:document.getElementById('phone').value, cls:document.getElementById('sClass').value, date:new Date().toLocaleString()}; admissions.push(d); localStorage.setItem('rms_admissions', JSON.stringify(admissions)); sendToGmail("NEW ADMISSION - "+d.name+" - Class "+d.cls, {Student_Name:d.name, Father_Name:d.father, Phone:d.phone, Class:d.cls, Date:d.date}); document.getElementById('msg').innerText="Thank you "+d.name+"! Your form for Class "+d.cls+" is received. School will contact you soon."; e.target.reset(); }
+function submitJob(e){ e.preventDefault(); let d={name:document.getElementById('jName').value, phone:document.getElementById('jPhone').value, qual:document.getElementById('jQual').value, post:document.getElementById('jPost').value, exp:document.getElementById('jExp').value, date:new Date().toLocaleString()}; jobs.push(d); localStorage.setItem('rms_jobs', JSON.stringify(jobs)); sendToGmail("NEW JOB APPLICATION - "+d.name+" - "+d.post, {Name:d.name, Phone:d.phone, Qualification:d.qual, Post:d.post, Experience:d.exp, Date:d.date}); document.getElementById('jobMsg').innerText="Thank you "+d.name+"! Your application for "+d.post+" is received. School will contact you soon."; e.target.reset(); }
 showNotices(); showFees();
 </script>
 </body>
