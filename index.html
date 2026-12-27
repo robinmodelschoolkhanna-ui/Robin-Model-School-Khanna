@@ -78,7 +78,7 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 <select id="sClass"><option>Pre-Nursery</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option></select>
 <button class="btn" style="width:100%;">Submit Form</button>
 <p id="msg" style="color:green;font-weight:700;margin-top:10px;"></p>
-<p style="font-size:12px;color:#555;">Form submit hon to baad sirf Admin dekh sakega. Tuhada number kise nu nahi dikhega.</p>
+<p style="font-size:12px;color:#555;">Form sirf Admin dekh sakega. Tuhada number kise nu nahi dikhega.</p>
 </form>
 </div>
 </section>
@@ -116,7 +116,6 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 <div class="card">
 <input type="password" id="adminPass" placeholder="Admin Password">
 <button class="btn" onclick="adminLogin()">Admin Login</button>
-<button class="btn" style="background:#555;margin-top:8px;" onclick="resetPass()">Forgot Password? Reset</button>
 <p id="loginMsg" style="color:#dc2626;font-weight:700;margin-top:8px;"></p>
 
 <div id="resetBox" style="display:none;background:#fef3c7;padding:15px;border-radius:10px;margin-top:10px;">
@@ -128,17 +127,15 @@ footer{background:#0f172a;color:#fff;padding:25px;text-align:center}
 <div id="adminArea" style="display:none;">
 <div class="adminBox">
 <h3>📋 Admission Applications - ADMIN ONLY</h3>
-<p style="font-size:13px;">Eh list sirf Admin Login to baad dikhdi hai. Koi hor nahi dekh sakda.</p>
+<p style="font-size:13px;">Eh list sirf Admin Login to baad dikhdi hai.</p>
 <div id="admList"></div>
 <button class="btn" style="background:#dc2626;margin-top:10px;" onclick="clearAdmissions()">Clear All Admissions</button>
 </div>
-
 <div class="adminBox">
 <h3>👨‍🏫 Job Applications - ADMIN ONLY</h3>
 <div id="jobList"></div>
 <button class="btn" style="background:#dc2626;margin-top:10px;" onclick="clearJobs()">Clear All Job Applications</button>
 </div>
-
 <div class="adminBox"><h3>Edit Notice</h3><textarea id="newNotice" rows="3"></textarea><button class="btn" onclick="saveNotice()">Save Notice</button> <button class="btn" style="background:#dc2626;" onclick="clearNotice()">Clear All Notices</button></div>
 <div class="adminBox"><h3>Edit Fees</h3><div id="feeInputs"></div><button class="btn" onclick="saveFees()">Save Fees</button></div>
 <div class="adminBox"><h3>Change Admin Password</h3><input type="password" id="newPass" placeholder="New Password"><button class="btn" style="background:#059669;" onclick="changePass()">Update Password</button></div>
@@ -162,8 +159,8 @@ function showRecords(){
 function adminLogin(){
   let saved = localStorage.getItem('rms_admin_pass');
   let entered = document.getElementById('adminPass').value;
-  if(!saved){ document.getElementById('loginMsg').innerText = 'Pehli vaar hai? Thalle Reset dabaa ke nava password banao.'; document.getElementById('resetBox').style.display='block'; return; }
-  if(entered !== saved){ document.getElementById('loginMsg').innerText = 'Wrong Password! Forgot? Reset button dabao.'; return; }
+  if(!saved){ document.getElementById('loginMsg').innerText = 'Pehli vaar hai? Nava password banao.'; document.getElementById('resetBox').style.display='block'; return; }
+  if(entered !== saved){ document.getElementById('loginMsg').innerText = 'Wrong Password!'; return; }
   document.getElementById('loginMsg').innerText = '';
   document.getElementById('adminArea').style.display='block';
   document.getElementById('newNotice').value = notices.join('\n');
@@ -171,7 +168,6 @@ function adminLogin(){
   showRecords();
   alert('Admin Login Success!');
 }
-function resetPass(){ if(!confirm('Password reset karna hai? Purana password delete ho jayega.')) return; localStorage.removeItem('rms_admin_pass'); document.getElementById('resetBox').style.display='block'; document.getElementById('loginMsg').innerText = 'Purana password delete ho gaya. Hun nava password banao.'; }
 function saveNewPass(){ let np = document.getElementById('resetNewPass').value; if(np.length<4){ alert('Min 4 chars'); return; } localStorage.setItem('rms_admin_pass', np); document.getElementById('resetBox').style.display='none'; document.getElementById('adminPass').value = np; alert('Nava Password Save Ho Gaya! Hun Login dabao.'); }
 function saveNotice(){ let txt=document.getElementById('newNotice').value; if(!txt) return; notices=txt.split('\n').filter(x=>x.trim()!=''); localStorage.setItem('rms_notices', JSON.stringify(notices)); showNotices(); alert('Notice Saved!'); }
 function clearNotice(){ if(!confirm('Clear all notices?')) return; notices=[]; localStorage.setItem('rms_notices', JSON.stringify(notices)); showNotices(); }
