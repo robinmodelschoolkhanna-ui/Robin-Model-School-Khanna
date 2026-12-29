@@ -77,7 +77,7 @@ footer{background:#0b2a5b;color:#fff;text-align:center;padding:24px} footer a{co
 
 <!-- PRINCIPAL -->
 <div class="section" id="principal"><h2>👨‍💼 Principal Login - Students, Attendance, Notice, Teacher Work</h2><div class="box">
-<div id="principalLogin"><label>Principal ID</label><input id="pId" placeholder="principal1"><label>Password</label><input type="password" id="pPass" placeholder="Password"><button class="btn" onclick="principalLogin()" style="width:100%;background:#dc3545;color:#fff">Login</button><p class="small">Demo: principal1 / 123456</p></div>
+<div id="principalLogin"><label>Principal ID</label><input id="pId" placeholder="principal1"><label>Password</label><input type="password" id="pPass" placeholder="Password"><button class="btn" onclick="principalLogin()" style="width:100%;background:#dc3545;color:#fff">Login</button></div>
 <div id="principalArea" style="display:none"><p><b>Welcome, Principal</b> <button onclick="document.getElementById('principalLogin').style.display='block';document.getElementById('principalArea').style.display='none'" style="float:right">Logout</button></p>
 <h3 style="margin-top:14px">📊 Total</h3><div id="pStats" class="feeBox"></div>
 <h3 style="margin-top:14px">👨‍🎓 Students Details</h3><div id="pStudents"></div>
@@ -90,7 +90,7 @@ footer{background:#0b2a5b;color:#fff;text-align:center;padding:24px} footer a{co
 
 <!-- TEACHER -->
 <div class="section" id="teacher"><h2>👩‍🏫 Teacher Login - Attendance, Homework, Student Add</h2><div class="box">
-<div id="teacherLogin"><label>Teacher ID</label><input id="tId" placeholder="teacher1"><label>Password</label><input type="password" id="tPass" placeholder="Password"><button class="btn" onclick="teacherLogin()" style="width:100%">Login</button><p class="small">Demo: teacher1 / 123456</p></div>
+<div id="teacherLogin"><label>Teacher ID</label><input id="tId" placeholder="teacher1"><label>Password</label><input type="password" id="tPass" placeholder="Password"><button class="btn" onclick="teacherLogin()" style="width:100%">Login</button></div>
 <div id="teacherArea" style="display:none"><p><b>Welcome, <span id="tName"></span></b> <button onclick="logoutTeacher()" style="float:right">Logout</button></p><br>
 <label>Class</label><select id="attClass"><option>Pre Nursery</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option></select>
 <label>Date</label><input type="date" id="attDate">
@@ -109,7 +109,7 @@ footer{background:#0b2a5b;color:#fff;text-align:center;padding:24px} footer a{co
 
 <!-- STUDENT -->
 <div class="section" id="student"><h2>🎓 Student Login - Homework, Fee, Notice</h2><div class="box">
-<div id="studentLogin"><label>Student ID</label><input id="sId" placeholder="S101"><label>Password</label><input type="password" id="sPass" placeholder="Password"><button class="btn" onclick="studentLogin()" style="width:100%;background:#198754;color:#fff">Login</button><p class="small">Demo: S101 / 123456</p></div>
+<div id="studentLogin"><label>Student ID</label><input id="sId" placeholder="S101"><label>Password</label><input type="password" id="sPass" placeholder="Password"><button class="btn" onclick="studentLogin()" style="width:100%;background:#198754;color:#fff">Login</button></div>
 <div id="studentArea" style="display:none"><p><b>Welcome, <span id="sName"></span></b> - Class <span id="sClass"></span> <button onclick="logoutStudent()" style="float:right">Logout</button></p><br>
 <div style="background:#fff3cd;border:2px solid #ffc107;padding:12px;border-radius:12px;margin-bottom:12px">📢 <span id="studentNoticeText">Loading...</span></div>
 <div id="lowAttNotice" class="redBox" style="display:none">⚠️ LOW ATTENDANCE! Tuhadi attendance 75% to ghat hai.</div>
@@ -122,7 +122,7 @@ footer{background:#0b2a5b;color:#fff;text-align:center;padding:24px} footer a{co
 
 <!-- ACCOUNTANT -->
 <div class="section" id="accountant"><h2>🧾 Accountant Login - Fee Update</h2><div class="box">
-<div id="accLogin"><label>Accountant ID</label><input id="accId" placeholder="accountant1"><label>Password</label><input type="password" id="accPass" placeholder="Password"><button class="btn" onclick="accountantLogin()" style="width:100%;background:#6f42c1;color:#fff">Login</button><p class="small">Demo: accountant1 / 123456</p></div>
+<div id="accLogin"><label>Accountant ID</label><input id="accId" placeholder="accountant1"><label>Password</label><input type="password" id="accPass" placeholder="Password"><button class="btn" onclick="accountantLogin()" style="width:100%;background:#6f42c1;color:#fff">Login</button></div>
 <div id="accArea" style="display:none"><p><b>Welcome, Accountant</b> <button onclick="logoutAccountant()" style="float:right">Logout</button></p><br>
 <label>Student ID</label><input id="accSearchId" placeholder="S101"><button class="btn" onclick="searchStudentFee()" style="width:100%">🔍 Student Fee Dekho</button><div id="accStudentInfo" style="margin-top:12px"></div>
 <div id="accUpdateBox" style="display:none;margin-top:12px"><label>Fee Received - Cash</label><input id="accCash" placeholder="0"><label>Fee Received - Online</label><input id="accOnline" placeholder="0"><label>Receipt / UTR</label><input id="accUtr" placeholder="UTR / Receipt"><label>Remarks</label><input id="accRemark" placeholder="April Fee"><button class="btn" onclick="updateStudentFee()" style="width:100%;background:#198754;color:#fff">✅ Fee Update Karo</button><p id="accMsg" style="margin-top:8px;font-weight:700"></p></div>
