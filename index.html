@@ -4,6 +4,12 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Robin Model High School Khanna | Best School in Khanna | Top 10 Schools Near Me | Admissions Open 2027-28</title>
 <meta name="description" content="Robin Model High School Khanna - Best School in Khanna. Estd 1972. Affiliated to Punjab School Education Board Mohali. Pre Nursery to 10th. Admissions Open Session 2027-28. No Admission Fee for First 51 Students.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b2a5b">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Robin School">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
 body{background:#f4f6fb;color:#222}
@@ -46,6 +52,7 @@ footer{background:#0b2a5b;color:#fff;text-align:center;padding:24px} footer a{co
 <p style="margin:8px 0">Affiliated to Punjab School Education Board, Mohali | Pre Nursery to 10th</p>
 <span style="background:#ffc107;color:#0b2a5b;display:inline-block;padding:8px 20px;border-radius:30px;font-weight:800">ADMISSIONS OPEN - SESSION 2027-28</span><br><br>
 <a class="btn" href="#admission">📝 Apply For Admission</a>
+<button class="btn" onclick="installApp()" style="background:#fff;color:#0b2a5b;margin-left:6px">📲 Install App</button>
 <div class="social">
 <a class="fb" href="https://www.facebook.com/share/1ATy7byNwi/" target="_blank">📘 Facebook 1</a>
 <a class="fb" href="https://www.facebook.com/share/19k8sKWUdr/" target="_blank">📘 Facebook 2</a>
@@ -108,7 +115,6 @@ footer{background:#0b2a5b;color:#fff;text-align:center;padding:24px} footer a{co
 <h3 style="margin-top:14px">🖼️ Nawi Photo (Image Link) Add Karo</h3>
 <label>Photo ka Link (URL)</label><input id="editPic" placeholder="https://...jpg">
 <button class="btn" onclick="saveAdmin()" style="width:100%;margin-top:10px">💾 Save All Changes</button>
-
 <div class="passBox">
 <h3>🔑 Admin Password Change Karo</h3>
 <label>Current Password</label><input type="password" id="oldPass" placeholder="Purana Password">
@@ -118,7 +124,6 @@ footer{background:#0b2a5b;color:#fff;text-align:center;padding:24px} footer a{co
 <p id="passMsg" style="margin-top:8px;font-weight:700"></p>
 <p style="font-size:12px;color:#666;margin-top:6px">Note: Nava password is browser ch save hovega. Kise nu na dasso.</p>
 </div>
-
 <hr style="margin:16px 0">
 <p><b>Sare Forms:</b> <a href="https://docs.google.com/spreadsheets" target="_blank">Open Google Sheet - Robin School Forms</a></p>
 <div id="localList" style="margin-top:10px"></div>
@@ -126,6 +131,12 @@ footer{background:#0b2a5b;color:#fff;text-align:center;padding:24px} footer a{co
 
 <footer><b>Robin Model High School, Khanna</b><br>Education is Light • Estd. 1972 • Best School in Khanna | Top 10 Schools Near Me | Pre Nursery to 10th<br>✉️ robinmodelschoolkhanna@gmail.com<br><br>
 <a href="https://www.facebook.com/share/1ATy7byNwi/" target="_blank">Facebook 1</a> | <a href="https://www.facebook.com/share/19k8sKWUdr/" target="_blank">Facebook 2</a> | <a href="https://www.instagram.com/robinmodelhighschool?bqrl=MTB3dmF1emdoajVlbQ==" target="_blank">Instagram</a> | <a href="https://youtube.com/@robinmodelhighschoolkhanna-k3v?si=PNlb_7kZheLuPR8z" target="_blank">YouTube</a><br><br>© 2026 Robin Model High School Khanna</footer>
+
+<div id="installBox" style="position:fixed;bottom:15px;left:15px;right:15px;background:#0b2a5b;color:#fff;padding:14px;border-radius:15px;text-align:center;z-index:9999;box-shadow:0 5px 20px rgba(0,0,0,.3);display:none">
+<b>📲 Robin School App Install Karo</b><br><span style="font-size:13px">Ek Click ch Admission, Notices, Sab Kuch!</span><br>
+<button onclick="installApp()" style="margin-top:8px;background:#ffc107;color:#000;border:none;padding:10px 25px;border-radius:25px;font-weight:bold;font-size:16px;width:100%">INSTALL APP</button>
+<div onclick="document.getElementById('installBox').style.display='none'" style="font-size:12px;margin-top:5px;opacity:.7">Baad ch ✕</div>
+</div>
 
 <script>
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbwKM9gkUzvY70hpKoRN8wqxtSa_nAPEUtxNIANFejtUarQQ_OfVmqf7Z082xRVgorzMiw/exec";
@@ -172,22 +183,24 @@ function saveAdmin(){
   localStorage.setItem("site_yt", document.getElementById("editYt").value);
   let pic = document.getElementById("editPic").value.trim();
   if(pic){ let arr = JSON.parse(localStorage.getItem("site_pics")||"[]"); arr.push(pic); localStorage.setItem("site_pics", JSON.stringify(arr)); }
-  alert("✅ Saved! Page refresh karo.");
-  location.reload();
+  alert("✅ Saved! Page refresh karo."); location.reload();
 }
 function changePassword(){
-  let oldP = document.getElementById("oldPass").value;
-  let newP = document.getElementById("newPass").value;
-  let conf = document.getElementById("confirmPass").value;
-  let msg = document.getElementById("passMsg");
+  let oldP = document.getElementById("oldPass").value, newP = document.getElementById("newPass").value, conf = document.getElementById("confirmPass").value, msg = document.getElementById("passMsg");
   if(oldP !== getPass()){ msg.innerText = "❌ Purana Password Galat Hai!"; msg.style.color="red"; return; }
   if(newP.length < 6){ msg.innerText = "❌ Nava Password Kam Se Kam 6 Akhar Da Hove!"; msg.style.color="red"; return; }
   if(newP !== conf){ msg.innerText = "❌ Dono Nava Password Milde Nahi!"; msg.style.color="red"; return; }
   localStorage.setItem("site_admin_pass", newP);
-  msg.innerText = "✅ Password Successfully Change Ho Gaya! Hun agge to nava password use karo.";
-  msg.style.color="green";
-  document.getElementById("oldPass").value=""; document.getElementById("newPass").value=""; document.getElementById("confirmPass").value="";
+  msg.innerText = "✅ Password Successfully Change Ho Gaya!"; msg.style.color="green";
 }
+// APP INSTALL
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('installBox').style.display='block'; });
+async function installApp(){
+  if(deferredPrompt){ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; document.getElementById('installBox').style.display='none'; }
+  else { alert('📲 App Install Karan Layi:\n\nAndroid: Upar 3 dots (⋮) > Install App / Add to Home Screen\niPhone: Share button > Add to Home Screen'); }
+}
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
 </script>
 </body>
 </html>
