@@ -21,7 +21,7 @@ var CLASSES=["Pre Nursery","Nursery","LKG","UKG","1st","2nd","3rd","4th","5th","
 function today(){return new Date().toLocaleDateString();}
 function getPass(k){return localStorage.getItem('pass_'+k)||'';}
 function go(id){var pages=document.querySelectorAll('.page');for(var i=0;i<pages.length;i++){pages[i].classList.remove('show');}document.getElementById(id).classList.add('show');document.getElementById(id).scrollIntoView();}
-function showMsg(){var m=document.getElementById('msg');m.style.display='block';window.scrollTo(0,0);setTimeout(function(){m.style.display='none';},4000);}
+function showMsg(){var m=document.getElementById('msg');m.style.display='block';m.scrollIntoView();setTimeout(function(){m.style.display='none';},4000);}
 function clearForm(){var els=document.querySelectorAll('input,textarea');for(var i=0;i<els.length;i++){if(els[i].type!='password')els[i].value='';}}
 function saveSheet(sheet,data){var o={};o.sheet=sheet;o.data=data;var b=JSON.stringify(o);fetch(SHEET_URL,{method:'POST',body:b});}
 function submitForm(sheet){var data={Date:today()};if(sheet=='Admission'){data.Name=document.getElementById('aName').value;data.Phone=document.getElementById('aPhone').value;data.Class=document.getElementById('aClass').value;}if(sheet=='Jobs'){data.Name=document.getElementById('jName').value;data.Phone=document.getElementById('jPhone').value;data.Post=document.getElementById('jPost').value;data.Experience=document.getElementById('jExp').value;}saveSheet(sheet,data);clearForm();showMsg();}
