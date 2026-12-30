@@ -20,7 +20,7 @@ var SHEET_URL="https://script.google.com/macros/s/AKfycbwcz7SAVj8Aj8qqaOi-8_X3yl
 var CLASSES=["Pre Nursery","Nursery","LKG","UKG","1st","2nd","3rd","4th","5th","6th","7th","8th","9th","10th"];
 function today(){return new Date().toLocaleDateString();}
 function getPass(k){return localStorage.getItem('pass_'+k)||'';}
-function go(id){var pages=document.querySelectorAll('.page');for(var i=0;i<pages.length;i++){pages[i].classList.remove('show');}document.getElementById(id).classList.add('show');window.scrollTo(0,0);}
+function go(id){var pages=document.querySelectorAll('.page');for(var i=0;i<pages.length;i++){pages[i].classList.remove('show');}document.getElementById(id).classList.add('show');document.getElementById(id).scrollIntoView();}
 function showMsg(){var m=document.getElementById('msg');m.style.display='block';window.scrollTo(0,0);setTimeout(function(){m.style.display='none';},4000);}
 function clearForm(){var els=document.querySelectorAll('input,textarea');for(var i=0;i<els.length;i++){if(els[i].type!='password')els[i].value='';}}
 function saveSheet(sheet,data){var o={};o.sheet=sheet;o.data=data;var b=JSON.stringify(o);fetch(SHEET_URL,{method:'POST',body:b});}
