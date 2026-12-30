@@ -22,7 +22,7 @@ function opts(){return CLASSES.map(function(c){return '<option>'+c+'</option>';}
 document.getElementById('aClass').innerHTML=opts();
 function loadDB(cb){fetch(SHEET_URL).then(function(r){return r.json();}).then(function(d){DB=d||{};(DB.Passwords||[]).forEach(function(p){if(p.Password)localStorage.setItem('pass_'+p.Role,p.Password);});loadNotices();if(cb)cb();}).catch(function(){loadNotices();if(cb)cb();});}
 function getPass(k){var v=localStorage.getItem('pass_'+k);if(v)return v;if(k=='admin')return 'admin123';if(k=='principal')return 'principal123';return 'teacher123';}
-function go(id){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('show');});document.getElementById(id).classList.add('show');window.scrollTo(0,0);}
+function go(id){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('show');});var el=document.getElementById(id);el.classList.add('show');setTimeout(function(){window.scrollTo(0,el.offsetTop-120);},50);}
 function showMsg(){var m=document.getElementById('msg');m.style.display='block';setTimeout(function(){m.style.display='none';},4000);setTimeout(function(){loadDB();},2500);}
 function clearForm(){document.querySelectorAll('input,textarea').forEach(function(e){e.value='';});}
 function saveSheet(sheet,payload){fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({sheet:sheet,payload:payload})});}
