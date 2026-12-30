@@ -25,7 +25,7 @@ function getPass(k){var v=localStorage.getItem('pass_'+k);if(v)return v;if(k=='a
 function go(id){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('show');});document.getElementById(id).classList.add('show');window.scrollTo(0,0);}
 function showMsg(){var m=document.getElementById('msg');m.style.display='block';setTimeout(function(){m.style.display='none';},4000);setTimeout(function(){loadDB();},2500);}
 function clearForm(){document.querySelectorAll('input,textarea').forEach(function(e){e.value='';});}
-function saveSheet(sheet,data){fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({sheet:sheet,data:data})});}
+function saveSheet(sheet,payload){fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({sheet:sheet,payload:payload})});}
 function submitForm(sheet){var d={Date:today()};if(sheet=='Admission'){d.Name=aName.value;d.Phone=aPhone.value;d.Class=aClass.value;}else{d.Name=jName.value;d.Phone=jPhone.value;d.Post=jPost.value;d.Experience=jExp.value;}saveSheet(sheet,d);clearForm();showMsg();}
 function loadNotices(){var n=['Admissions Open 2027-28 - No Admission Fee for First 51 Students'];(DB.Notices||[]).forEach(function(x){if(x.Notice)n.push(x.Notice);});noticeList.innerHTML=n.map(function(x){return '<p>• '+esc(x)+'</p>';}).join('');var g=JSON.parse(localStorage.getItem('gallery')||'[]');gallery.innerHTML=g.map(function(x){return '<img src="'+x+'">';}).join('');}
 loadDB();
